@@ -54,6 +54,7 @@ jobs:
 
       - name: Deploy to GitHub Pages (Actions mode)
         id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v4
 
       - name: Deploy to gh-pages branch (Branch mode fallback)

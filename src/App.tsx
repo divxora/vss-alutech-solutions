@@ -1,20 +1,23 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { SolutionsPage } from './pages/SolutionsPage';
-import { SectorsPage } from './pages/SectorsPage';
-import { ContactPage } from './pages/ContactPage';
 import { Modals } from './components/Modals';
 import { BackToTop } from './components/BackToTop';
 import { Toast } from './components/Toast';
 import { ToastMessage } from './types';
 import { PageRoute, SeoRouteKey } from './types/navigation';
-import { AdminLogin } from './components/admin/AdminLogin';
-import { AdminDashboard } from './components/admin/AdminDashboard';
 import { supabase, isSupabaseConfigured } from './utils/supabase';
 import { applyRouteSeo, buildAppRouteUrl, getBasePath, pageToSeoKey } from './utils/seo';
+
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const SolutionsPage = lazy(() => import('./pages/SolutionsPage').then((m) => ({ default: m.SolutionsPage })));
+const SectorsPage = lazy(() => import('./pages/SectorsPage').then((m) => ({ default: m.SectorsPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const AdminLogin = lazy(() => import('./components/admin/AdminLogin').then((m) => ({ default: m.AdminLogin })));
+const AdminDashboard = lazy(() =>
+  import('./components/admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
+);
 
 interface ParsedRoute {
   page: PageRoute;
@@ -23,12 +26,11 @@ interface ParsedRoute {
 }
 
 function stripBasePath(pathname: string): string {
-  const base = getBasePath();
-  let cleaned = pathname;
-  if (base !== '/' && cleaned.startsWith(base)) {
-    cleaned = cleaned.slice(base.length);
+  const baseNoTrail = getBasePath().replace(/\/+$/, '');
+  if (baseNoTrail && (pathname === baseNoTrail || pathname.startsWith(`${baseNoTrail}/`))) {
+    return pathname.slice(baseNoTrail.length).replace(/^\/+|\/+$/g, '');
   }
-  return cleaned.replace(/^\/+|\/+$/g, '');
+  return pathname.replace(/^\/+|\/+$/g, '');
 }
 
 function parseRoute(): ParsedRoute {
@@ -247,17 +249,19 @@ export const App: React.FC = () => {
   if (adminDashboardOpen) {
     return (
       <div className="site-wrapper admin-active-wrapper">
-        <AdminDashboard
-          adminEmail={adminEmail || 'admin@vssalutech.com'}
-          onLogout={handleLogout}
-          onClose={() => {
-            setAdminDashboardOpen(false);
-            if (window.location.hash === '#admin') {
-              window.location.hash = '';
-            }
-          }}
-          onNotify={addToast}
-        />
+        <Suspense fallback={<div className="container" style={{ padding: '120px 24px', minHeight: '60vh' }} />}>
+          <AdminDashboard
+            adminEmail={adminEmail || 'admin@vssalutech.com'}
+            onLogout={handleLogout}
+            onClose={() => {
+              setAdminDashboardOpen(false);
+              if (window.location.hash === '#admin') {
+                window.location.hash = '';
+              }
+            }}
+            onNotify={addToast}
+          />
+        </Suspense>
         <Toast toasts={toasts} onDismiss={dismissToast} />
       </div>
     );
@@ -274,29 +278,31 @@ export const App: React.FC = () => {
 
       {/* Main Multi-Page Routed View */}
       <main id="main-content" tabIndex={-1}>
-        {currentPage === 'home' && (
-          <HomePage onNavigate={handleNavigate} />
-        )}
-        {currentPage === 'about' && (
-          <AboutPage onNavigate={handleNavigate} />
-        )}
-        {currentPage === 'solutions' && (
-          <SolutionsPage
-            initialSection={targetSection}
-            onNavigate={handleNavigate}
-            onNotify={addToast}
-          />
-        )}
-        {currentPage === 'sectors' && (
-          <SectorsPage onNavigate={handleNavigate} />
-        )}
-        {currentPage === 'contact' && (
-          <ContactPage
-            selectedService={selectedService}
-            estimatedRequirement={estimatedRequirement}
-            onNotify={addToast}
-          />
-        )}
+        <Suspense fallback={<div className="container" style={{ padding: '120px 24px', minHeight: '60vh' }} />}>
+          {currentPage === 'home' && (
+            <HomePage onNavigate={handleNavigate} />
+          )}
+          {currentPage === 'about' && (
+            <AboutPage onNavigate={handleNavigate} />
+          )}
+          {currentPage === 'solutions' && (
+            <SolutionsPage
+              initialSection={targetSection}
+              onNavigate={handleNavigate}
+              onNotify={addToast}
+            />
+          )}
+          {currentPage === 'sectors' && (
+            <SectorsPage onNavigate={handleNavigate} />
+          )}
+          {currentPage === 'contact' && (
+            <ContactPage
+              selectedService={selectedService}
+              estimatedRequirement={estimatedRequirement}
+              onNotify={addToast}
+            />
+          )}
+        </Suspense>
       </main>
 
       <Footer
@@ -317,15 +323,17 @@ export const App: React.FC = () => {
       />
 
       {adminLoginOpen && (
-        <AdminLogin
-          onSuccess={handleAdminLoginSuccess}
-          onClose={() => {
-            setAdminLoginOpen(false);
-            if (window.location.hash === '#admin-login' || window.location.hash === '#admin') {
-              window.location.hash = '';
-            }
-          }}
-        />
+        <Suspense fallback={null}>
+          <AdminLogin
+            onSuccess={handleAdminLoginSuccess}
+            onClose={() => {
+              setAdminLoginOpen(false);
+              if (window.location.hash === '#admin-login' || window.location.hash === '#admin') {
+                window.location.hash = '';
+              }
+            }}
+          />
+        </Suspense>
       )}
 
       <BackToTop />
