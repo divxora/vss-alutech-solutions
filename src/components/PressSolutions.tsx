@@ -134,7 +134,7 @@ export const PressSolutions: React.FC<PressSolutionsProps> = ({
                 onClick={() => onSelectService('Press Solutions')}
               >
                 <span>Enquire About Presses</span>
-                <svg className="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <svg className="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
               </a>
@@ -157,7 +157,7 @@ export const PressSolutions: React.FC<PressSolutionsProps> = ({
             </div>
 
             <div className="visual-spec-box">
-              <h4 className="spec-title">Key Machinery Focus Areas</h4>
+              <h3 className="spec-title">Key Machinery Focus Areas</h3>
               <ul className="spec-list">
                 <li><span>Extrusion Press Main Cylinder &amp; Tie Rods</span></li>
                 <li><span>Container Heating Systems &amp; Die Slide</span></li>
@@ -170,7 +170,7 @@ export const PressSolutions: React.FC<PressSolutionsProps> = ({
             {/* Interactive Press Tonnage Estimator Widget */}
             <div className="tonnage-calculator-card" id="pressCalculator">
               <div className="calc-header">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="calc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="calc-icon" aria-hidden="true">
                   <rect x="4" y="2" width="16" height="20" rx="2" />
                   <line x1="8" y1="6" x2="16" y2="6" />
                   <line x1="16" y1="14" x2="16" y2="18" />
@@ -183,7 +183,7 @@ export const PressSolutions: React.FC<PressSolutionsProps> = ({
                   <path d="M8 18h.01" />
                 </svg>
                 <div>
-                  <h4 className="calc-title">Press Capacity Sizing Estimator</h4>
+                  <h3 className="calc-title">Press Capacity Sizing Estimator</h3>
                   <span className="calc-subtitle">Engineering rule-of-thumb benchmark</span>
                 </div>
               </div>
@@ -246,7 +246,7 @@ export const PressSolutions: React.FC<PressSolutionsProps> = ({
                 onClick={handleApply}
               >
                 <span>Use This Sizing in Consultation</span>
-                <svg className="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <svg className="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>

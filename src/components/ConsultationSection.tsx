@@ -979,21 +979,8 @@ export const ConsultationSection: React.FC<ConsultationSectionProps> = ({
                     </button>
 
                     {/* Helper Note Directly Beneath Buttons */}
-                    <div
-                      className="form-helper-callout"
-                      style={{
-                        padding: '12px 14px',
-                        background: '#F5EFE6',
-                        border: '1px solid #E2D7C7',
-                        borderRadius: '3px',
-                        color: '#6E4924',
-                        fontSize: '13.5px',
-                        lineHeight: '1.5',
-                        fontWeight: '500',
-                        textAlign: 'center',
-                      }}
-                    >
-                      💡 Note: Fast response aur quick solution ke liye 'Submit Request' ke saath-saath 'Send to WhatsApp' bhi zaroor karein!
+                    <div className="form-helper-callout">
+                      NOTE : SEND ON WHATSAPP AS WELL FOR FAST AND BETTER RESPONSE.
                     </div>
                   </div>
                 </form>

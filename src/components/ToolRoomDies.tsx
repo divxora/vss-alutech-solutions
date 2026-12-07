@@ -26,7 +26,7 @@ export const ToolRoomDies: React.FC<ToolRoomDiesProps> = ({ onSelectService }) =
 
             {/* Business Model Workflow Diagram */}
             <div className="workflow-box">
-              <h4 className="workflow-title">Transparent Die Sourcing Process</h4>
+              <h3 className="workflow-title">Transparent Die Sourcing Process</h3>
               <div className="workflow-steps">
                 <div className="wf-step">
                   <span className="wf-num">1</span>
@@ -101,7 +101,7 @@ export const ToolRoomDies: React.FC<ToolRoomDiesProps> = ({ onSelectService }) =
 
             {/* Transparency Disclaimer Box */}
             <div className="disclaimer-callout">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="disclaimer-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="disclaimer-icon" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" />
                 <line x1="12" y1="8" x2="12" y2="12" />
                 <line x1="12" y1="16" x2="12.01" y2="16" />
@@ -119,7 +119,7 @@ export const ToolRoomDies: React.FC<ToolRoomDiesProps> = ({ onSelectService }) =
                 onClick={() => onSelectService('Tool Room & Die Solutions')}
               >
                 <span>Request a Die Quote</span>
-                <svg className="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <svg className="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
               </a>

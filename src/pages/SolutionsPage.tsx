@@ -98,6 +98,67 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
         </div>
       </div>
 
+      {/* Answer-First Engineering Matrix Summary */}
+      <section className="solutions-geo-matrix-section" id="solutions-geo-matrix" aria-labelledby="solutionsMatrixHeading">
+        <div className="container">
+          <div className="geo-table-glass">
+            <div className="geo-table-header-bar">
+              <div>
+                <span className="section-tag">AT-A-GLANCE SCOPE</span>
+                <h2 id="solutionsMatrixHeading" className="geo-matrix-title">
+                  Turnkey Aluminium Extrusion Plant Engineering Matrix
+                </h2>
+              </div>
+              <span>Advisory, Sourcing &amp; On-Site Execution</span>
+            </div>
+            <div className="geo-table-scroll">
+              <table className="geo-spec-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Engineering Pillar</th>
+                    <th scope="col">Equipment / Technical Scope</th>
+                    <th scope="col">Operating Parameters</th>
+                    <th scope="col">Primary Plant Benefit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>01. Extrusion Presses</strong></td>
+                    <td>Direct / short-stroke presses, hydraulic power packs, PLC automation, pullers</td>
+                    <td>500T to 10,000T (4&quot;&ndash;12&quot; billet containers)</td>
+                    <td>Matched tonnage &amp; reduced dead cycle</td>
+                  </tr>
+                  <tr>
+                    <td><strong>02. Furnace Systems</strong></td>
+                    <td>Gas multi-log billet heaters, hot shears, induction taper heaters, ageing ovens</td>
+                    <td>Thermal taper control; T5/T6 ovens at &plusmn;3&deg;C</td>
+                    <td>Prevents blistering &amp; improves temper</td>
+                  </tr>
+                  <tr>
+                    <td><strong>03. Plant Maintenance</strong></td>
+                    <td>Hydraulic valve audits, alignment checks, quench &amp; stretcher optimization</td>
+                    <td>Main ram, dummy block, butt &amp; saw loss reduction</td>
+                    <td>Higher recovery % &amp; lower scrap</td>
+                  </tr>
+                  <tr>
+                    <td><strong>04. Toolroom &amp; Dies</strong></td>
+                    <td>Independent certified tool room coordination for solid &amp; hollow dies</td>
+                    <td>Flow checks, bearing correction, caustic wash, gas nitriding</td>
+                    <td>First-time trials &amp; extended die life</td>
+                  </tr>
+                  <tr>
+                    <td><strong>05. Technical Manpower</strong></td>
+                    <td>Vetted Plant Heads, press operators, die correctors, maintenance fitters</td>
+                    <td>Contract, shift, or turnkey commissioning across 10 hubs</td>
+                    <td>24/7 operational shift stability</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 01. Press Solutions */}
       <PressSolutions
         onSelectService={handleSelectService}
@@ -131,7 +192,7 @@ export const SolutionsPage: React.FC<SolutionsPageProps> = ({
               onClick={() => onNavigate('contact')}
             >
               <span>Request Custom Proposal</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="btn-arrow-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="btn-arrow-icon" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>

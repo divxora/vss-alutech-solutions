@@ -25,7 +25,7 @@ export const FurnaceSolutions: React.FC<FurnaceSolutionsProps> = ({ onSelectServ
             </div>
 
             <div className="visual-spec-box">
-              <h4 className="spec-title">Furnace Solutions Scope</h4>
+              <h3 className="spec-title">Furnace Solutions Scope</h3>
               <ul className="spec-list">
                 <li><span>Gas-Fired Multi-Log Billet Heaters with Hot Shear</span></li>
                 <li><span>Single-Log Induction Rapid Billet Heaters</span></li>
@@ -93,7 +93,7 @@ export const FurnaceSolutions: React.FC<FurnaceSolutionsProps> = ({ onSelectServ
                 onClick={() => onSelectService('Furnace Solutions')}
               >
                 <span>Discuss Furnace Requirements</span>
-                <svg className="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <svg className="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
               </a>

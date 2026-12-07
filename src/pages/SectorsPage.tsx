@@ -27,7 +27,7 @@ export const SectorsPage: React.FC<SectorsPageProps> = ({ onNavigate }) => {
             <div className="sector-detail-image-box">
               <img
                 src={getAssetUrl('assets/images/industry-architectural.jpg')}
-                alt="Architectural & Structural Façade Extrusions"
+                alt="Anodized and powder-coated architectural aluminium curtain wall and window extrusion profiles"
                 className="sector-detail-img"
                 loading="lazy"
               />
@@ -58,7 +58,7 @@ export const SectorsPage: React.FC<SectorsPageProps> = ({ onNavigate }) => {
             <div className="sector-detail-image-box">
               <img
                 src={getAssetUrl('assets/images/industry-solar.jpg')}
-                alt="Solar PV Module Frame & Tracker Extrusions"
+                alt="Solar photovoltaic panel aluminium border frames and mounting rail extrusions"
                 className="sector-detail-img"
                 loading="lazy"
               />
@@ -89,7 +89,7 @@ export const SectorsPage: React.FC<SectorsPageProps> = ({ onNavigate }) => {
             <div className="sector-detail-image-box">
               <img
                 src={getAssetUrl('assets/images/industry-automotive.jpg')}
-                alt="Automotive & EV Extrusions"
+                alt="Precision 6061 and 6082 structural aluminium extrusions for automotive and EV battery enclosures"
                 className="sector-detail-img"
                 loading="lazy"
               />
@@ -120,7 +120,7 @@ export const SectorsPage: React.FC<SectorsPageProps> = ({ onNavigate }) => {
             <div className="sector-detail-image-box">
               <img
                 src={getAssetUrl('assets/images/industry-industrial.jpg')}
-                alt="Industrial & Heat Sink Extrusions"
+                alt="High-conductivity extruded aluminium heat sinks and industrial automation profiles"
                 className="sector-detail-img"
                 loading="lazy"
               />
@@ -149,6 +149,61 @@ export const SectorsPage: React.FC<SectorsPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
+      {/* GEO Alloy & Application Comparison Matrix */}
+      <section className="sectors-alloy-matrix-section" id="alloy-selection-matrix" aria-labelledby="alloyMatrixHeading">
+        <div className="container">
+          <div className="geo-table-glass">
+            <div className="geo-table-header-bar">
+              <div>
+                <span className="section-tag">METALLURGICAL GUIDE &bull; ALLOY SELECTION</span>
+                <h2 id="alloyMatrixHeading" className="geo-matrix-title">
+                  Aluminium Alloy Series, Quench &amp; Finishing Readiness Matrix
+                </h2>
+              </div>
+              <span>6063 &bull; 6060 &bull; 6005A &bull; 6061 &bull; 6082 &bull; 7000 Series</span>
+            </div>
+            <div className="geo-table-scroll">
+              <table className="geo-spec-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Alloy Grade</th>
+                    <th scope="col">Primary Industrial Sectors</th>
+                    <th scope="col">Typical Temper &amp; Quench</th>
+                    <th scope="col">Surface &amp; Press Requirements</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>AA 6063 / 6060</strong></td>
+                    <td>Architectural glazing, windows, curtain walls, LED heat sinks</td>
+                    <td>T5 / T6 &mdash; Forced air or air-mist quench</td>
+                    <td>Mirror die polish, anodizing &amp; powder coating ready (660&ndash;1,800 UST)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>AA 6005A</strong></td>
+                    <td>Solar PV module frames, tracker rails, modular structures</td>
+                    <td>T6 &mdash; High-velocity air-mist or laminar water</td>
+                    <td>Multi-hole high-speed press stability (1,800&ndash;2,500 UST)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>AA 6061 / 6082</strong></td>
+                    <td>EV battery trays, crash boxes, heavy transport, machine gantries</td>
+                    <td>T6 &mdash; Laminar / standing-wave water quench</td>
+                    <td>Homogenized ultrasonic billets &amp; high specific pressure (2,500&ndash;5,000+ UST)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>7000 Series (e.g. 7075)</strong></td>
+                    <td>High-strength defense, aerospace, specialized structural sections</td>
+                    <td>T6 / T7x &mdash; Tight thermal taper &amp; rapid quench</td>
+                    <td>High-tonnage extrusion presses up to 10,000T &amp; controlled ageing</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Bottom CTA */}
       <section className="sectors-bottom-cta">
         <div className="container text-center">
@@ -164,7 +219,7 @@ export const SectorsPage: React.FC<SectorsPageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('contact')}
             >
               <span>Submit Profile Drawing for Review</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="btn-arrow-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="btn-arrow-icon" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>

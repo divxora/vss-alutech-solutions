@@ -10,26 +10,55 @@ import { Modals } from './components/Modals';
 import { BackToTop } from './components/BackToTop';
 import { Toast } from './components/Toast';
 import { ToastMessage } from './types';
-import { PageRoute } from './types/navigation';
+import { PageRoute, SeoRouteKey } from './types/navigation';
 import { AdminLogin } from './components/admin/AdminLogin';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 import { supabase, isSupabaseConfigured } from './utils/supabase';
+import { applyRouteSeo, buildAppRouteUrl, getBasePath, pageToSeoKey } from './utils/seo';
 
-function parseRoute(): { page: PageRoute; section?: string } {
-  const hash = window.location.hash.replace(/^#/, '');
-  const path = window.location.pathname.replace(/^\//, '');
+interface ParsedRoute {
+  page: PageRoute;
+  section?: string;
+  modal?: 'brochure' | 'privacy' | 'terms';
+}
 
-  const identifier = hash || path;
+function stripBasePath(pathname: string): string {
+  const base = getBasePath();
+  let cleaned = pathname;
+  if (base !== '/' && cleaned.startsWith(base)) {
+    cleaned = cleaned.slice(base.length);
+  }
+  return cleaned.replace(/^\/+|\/+$/g, '');
+}
 
+function parseRoute(): ParsedRoute {
+  const hash = window.location.hash.replace(/^#/, '').replace(/^\/+/, '');
+  const path = stripBasePath(window.location.pathname);
+
+  const identifier = (hash || path).toLowerCase();
+
+  if (identifier.startsWith('brochure')) return { page: 'home', modal: 'brochure' };
+  if (identifier.startsWith('privacy')) return { page: 'home', modal: 'privacy' };
+  if (identifier.startsWith('terms')) return { page: 'home', modal: 'terms' };
   if (identifier.startsWith('about')) return { page: 'about' };
   if (identifier.startsWith('solutions')) return { page: 'solutions' };
-  if (identifier.startsWith('sectors') || identifier.startsWith('industries') || identifier.startsWith('projects')) {
+  if (
+    identifier.startsWith('industries') ||
+    identifier.startsWith('sectors') ||
+    identifier.startsWith('projects')
+  ) {
     return { page: 'sectors' };
   }
   if (identifier.startsWith('contact') || identifier.startsWith('consultation')) {
     return { page: 'contact' };
   }
-  if (identifier.startsWith('press') || identifier.startsWith('furnace') || identifier.startsWith('trouble') || identifier.startsWith('toolroom') || identifier.startsWith('manpower')) {
+  if (
+    identifier.startsWith('press') ||
+    identifier.startsWith('furnace') ||
+    identifier.startsWith('trouble') ||
+    identifier.startsWith('toolroom') ||
+    identifier.startsWith('manpower')
+  ) {
     return { page: 'solutions', section: identifier };
   }
 
@@ -37,12 +66,13 @@ function parseRoute(): { page: PageRoute; section?: string } {
 }
 
 export const App: React.FC = () => {
-  const [currentPage, setCurrentPage] = useState<PageRoute>(() => parseRoute().page);
-  const [targetSection, setTargetSection] = useState<string | undefined>(() => parseRoute().section);
+  const [initialParsed] = useState<ParsedRoute>(() => parseRoute());
+  const [currentPage, setCurrentPage] = useState<PageRoute>(initialParsed.page);
+  const [targetSection, setTargetSection] = useState<string | undefined>(initialParsed.section);
 
-  const [brochureOpen, setBrochureOpen] = useState(false);
-  const [privacyOpen, setPrivacyOpen] = useState(false);
-  const [termsOpen, setTermsOpen] = useState(false);
+  const [brochureOpen, setBrochureOpen] = useState(initialParsed.modal === 'brochure');
+  const [privacyOpen, setPrivacyOpen] = useState(initialParsed.modal === 'privacy');
+  const [termsOpen, setTermsOpen] = useState(initialParsed.modal === 'terms');
 
   // Admin Dashboard State
   const [adminEmail, setAdminEmail] = useState<string>('');
@@ -62,21 +92,33 @@ export const App: React.FC = () => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
-  // Sync document title and canonical URL per page for technical SEO
-  useEffect(() => {
-    const titles: Record<PageRoute, string> = {
-      home: 'VSS Alutech Solutions | Complete Aluminium Extrusion Plant Solutions',
-      about: 'About VSS Alutech Solutions | Premier Extrusion Engineering Consultancy',
-      solutions: 'Extrusion Plant Machinery, Furnaces & Toolroom Solutions | VSS Alutech',
-      sectors: 'Industries We Serve — Architectural, Solar, Automotive & EV | VSS Alutech',
-      contact: 'Contact & Request Consultation | VSS Alutech Solutions — Tamkuhiraj, India',
-    };
+  const syncBrowserUrl = useCallback((slug: string, pageState: PageRoute, section?: string) => {
+    const routeUrl = buildAppRouteUrl(slug);
+    try {
+      window.history.pushState({ page: pageState, section }, '', routeUrl);
+    } catch {
+      window.location.hash = slug ? `#${slug}` : '';
+    }
+  }, []);
 
-    document.title = titles[currentPage] || titles.home;
-  }, [currentPage]);
+  // Dynamically sync title, meta description, keywords, canonical URL, OpenGraph, and Twitter tags
+  useEffect(() => {
+    const activeSeoKey: SeoRouteKey = brochureOpen
+      ? 'brochure'
+      : privacyOpen
+      ? 'privacy'
+      : termsOpen
+      ? 'terms'
+      : pageToSeoKey(currentPage);
+
+    applyRouteSeo(activeSeoKey);
+  }, [currentPage, brochureOpen, privacyOpen, termsOpen]);
 
   // Handle route change
   const handleNavigate = (page: PageRoute, section?: string) => {
+    setBrochureOpen(false);
+    setPrivacyOpen(false);
+    setTermsOpen(false);
     setCurrentPage(page);
     setTargetSection(section);
 
@@ -84,12 +126,8 @@ export const App: React.FC = () => {
       setSelectedService(section);
     }
 
-    const routeUrl = page === 'home' ? '/' : `/${page}`;
-    try {
-      window.history.pushState({ page, section }, '', routeUrl);
-    } catch {
-      window.location.hash = page === 'home' ? '' : `#${page}`;
-    }
+    const slug = page === 'home' ? '' : page === 'sectors' ? 'industries' : page;
+    syncBrowserUrl(slug, page, section);
 
     // Smooth scroll to top or target section
     if (!section) {
@@ -104,12 +142,30 @@ export const App: React.FC = () => {
     }
   };
 
+  const openRouteModal = (modal: 'brochure' | 'privacy' | 'terms') => {
+    setBrochureOpen(modal === 'brochure');
+    setPrivacyOpen(modal === 'privacy');
+    setTermsOpen(modal === 'terms');
+    syncBrowserUrl(modal, currentPage, targetSection);
+  };
+
+  const closeRouteModal = () => {
+    setBrochureOpen(false);
+    setPrivacyOpen(false);
+    setTermsOpen(false);
+    const slug = currentPage === 'home' ? '' : currentPage === 'sectors' ? 'industries' : currentPage;
+    syncBrowserUrl(slug, currentPage, targetSection);
+  };
+
   // Listen to browser Back/Forward (popstate) and hashchange
   useEffect(() => {
     const handlePopState = () => {
       const parsed = parseRoute();
       setCurrentPage(parsed.page);
       setTargetSection(parsed.section);
+      setBrochureOpen(parsed.modal === 'brochure');
+      setPrivacyOpen(parsed.modal === 'privacy');
+      setTermsOpen(parsed.modal === 'terms');
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -212,7 +268,7 @@ export const App: React.FC = () => {
       <Header
         currentPage={currentPage}
         onNavigate={handleNavigate}
-        onOpenBrochure={() => setBrochureOpen(true)}
+        onOpenBrochure={() => openRouteModal('brochure')}
         onOpenAdmin={handleOpenAdmin}
       />
 
@@ -245,9 +301,9 @@ export const App: React.FC = () => {
 
       <Footer
         onNavigate={handleNavigate}
-        onOpenBrochure={() => setBrochureOpen(true)}
-        onOpenPrivacy={() => setPrivacyOpen(true)}
-        onOpenTerms={() => setTermsOpen(true)}
+        onOpenBrochure={() => openRouteModal('brochure')}
+        onOpenPrivacy={() => openRouteModal('privacy')}
+        onOpenTerms={() => openRouteModal('terms')}
         onOpenAdmin={handleOpenAdmin}
       />
 
@@ -255,9 +311,9 @@ export const App: React.FC = () => {
         brochureOpen={brochureOpen}
         privacyOpen={privacyOpen}
         termsOpen={termsOpen}
-        onCloseBrochure={() => setBrochureOpen(false)}
-        onClosePrivacy={() => setPrivacyOpen(false)}
-        onCloseTerms={() => setTermsOpen(false)}
+        onCloseBrochure={closeRouteModal}
+        onClosePrivacy={closeRouteModal}
+        onCloseTerms={closeRouteModal}
       />
 
       {adminLoginOpen && (

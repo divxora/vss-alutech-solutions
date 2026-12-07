@@ -67,7 +67,7 @@ export const Troubleshooting: React.FC<TroubleshootingProps> = ({ onSelectServic
                 onClick={() => onSelectService('Plant Maintenance')}
               >
                 <span>Discuss Your Plant Maintenance</span>
-                <svg className="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <svg className="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
               </a>
@@ -90,7 +90,7 @@ export const Troubleshooting: React.FC<TroubleshootingProps> = ({ onSelectServic
             </div>
 
             <div className="troubleshoot-issues-card">
-              <h4 className="issues-title">Common Defects We Help Investigate:</h4>
+              <h3 className="issues-title">Common Defects We Help Investigate:</h3>
               <div className="issue-tags">
                 <span className="issue-tag">Surface Die Lines</span>
                 <span className="issue-tag">Extrusion Blisters</span>
